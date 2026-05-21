@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House Selection Board | เว็บเลือกดูบ้าน</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="eyebrow">🏡 House Selection Board</p>
+      <h1>เว็บเลือกดูบ้าน พร้อมรูป รายละเอียด นัดหมาย และ Google Maps</h1>
+      <p class="hero-text">
+        ใช้เก็บบ้านที่สนใจ เปรียบเทียบข้อมูล ดูรูปเหมือนพรีเซนเทชั่น และกดเปิดแผนที่เพื่อนำทางได้ทันที
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="openAddModalBtn">+ เพิ่มบ้านใหม่</button>
+        <button class="btn btn-light" id="exportBtn">Export ข้อมูล JSON</button>
+        <label class="btn btn-light file-label">
+          Import JSON
+          <input type="file" id="importFile" accept=".json" hidden>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="searchInput" type="text" placeholder="ค้นหาชื่อบ้าน ทำเล ราคา จุดเด่น หรือโน้ต..." />
+      </div>
+      <select id="statusFilter">
+        <option value="ทั้งหมด">ทั้งหมด</option>
+      </select>
+      <button class="btn btn-dark" id="openAddModalBtn2">+ เพิ่มข้อมูลบ้าน</button>
+    </section>
+
+    <section class="layout">
+      <aside class="house-list" id="houseList"></aside>
+
+      <section class="detail-panel" id="detailPanel">
+        <div class="empty-state">
+          <h2>ยังไม่มีข้อมูลบ้าน</h2>
+          <p>กด “เพิ่มบ้านใหม่” เพื่อเริ่มใส่ข้อมูลได้เลย</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">เพิ่มข้อมูลบ้านใหม่</h2>
+          <p>ใส่รูป รายละเอียด ลิงก์ Google Maps และโน้ตนัดหมายได้เลย</p>
+        </div>
+        <button class="icon-btn" id="closeModalBtn">×</button>
+      </div>
+
+      <form id="houseForm">
+        <input type="hidden" id="houseId">
+
+        <div class="form-grid">
+          <label>
+            ชื่อบ้าน / โครงการ
+            <input id="title" required placeholder="เช่น บ้านเดี่ยว เมืองเอก ใกล้ม.รังสิต">
+          </label>
+
+          <label>
+            ราคา
+            <input id="price" placeholder="เช่น เช่า 28,000 บาท/เดือน">
+          </label>
+
+          <label>
+            ทำเล
+            <input id="location" placeholder="เช่น เมืองเอก รังสิต ปทุมธานี">
+          </label>
+
+          <label>
+            ลิงก์ Google Maps
+            <input id="mapUrl" placeholder="วางลิงก์ Google Maps ที่นี่">
+          </label>
+
+          <label>
+            รูปปก URL
+            <input id="cover" placeholder="วางลิงก์รูปหลัก">
+          </label>
+
+          <label>
+            สถานะ
+            <input id="status" placeholder="เช่น นัดดูแล้ว / สนใจ / ตัดออก">
+          </label>
+
+          <label>
+            ห้องนอน
+            <input id="bedrooms" placeholder="3">
+          </label>
+
+          <label>
+            ห้องน้ำ
+            <input id="bathrooms" placeholder="2">
+          </label>
+
+          <label>
+            ที่จอดรถ
+            <input id="parking" placeholder="2">
+          </label>
+
+          <label>
+            พื้นที่
+            <input id="area" placeholder="52 ตร.วา">
+          </label>
+
+          <label>
+            ผู้ติดต่อ
+            <input id="contact" placeholder="ชื่อ / เบอร์ / Line">
+          </label>
+        </div>
+
+        <label class="full">
+          รูปภาพเพิ่มเติม URL ละ 1 บรรทัด
+          <textarea id="galleryText" rows="4" placeholder="https://...&#10;https://...&#10;https://..."></textarea>
+        </label>
+
+        <label class="full">
+          จุดเด่นบ้าน
+          <textarea id="highlight" rows="3" placeholder="เช่น ใกล้ม.รังสิต เงียบสงบ แสงดี"></textarea>
+        </label>
+
+        <label class="full">
+          รายละเอียดบ้าน
+          <textarea id="details" rows="4" placeholder="ใส่รายละเอียด เช่น สภาพบ้าน เฟอร์นิเจอร์ ค่าส่วนกลาง สิ่งที่ต้องเช็ก"></textarea>
+        </label>
+
+        <label class="full">
+          นัดหมาย
+          <textarea id="appointment" rows="3" placeholder="เช่น นัดดูบ้านวันเสาร์ เวลา 10:30 น."></textarea>
+        </label>
+
+        <label class="full">
+          โน้ตส่วนตัว
+          <textarea id="note" rows="4" placeholder="เช่น ถามเรื่องน้ำท่วม ทิศบ้าน สัญญา ค่าใช้จ่ายเพิ่ม"></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-light-solid" id="cancelBtn">ยกเลิก</button>
+          <button type="submit" class="btn btn-dark">บันทึกข้อมูล</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
